@@ -1049,9 +1049,13 @@ h1 em, h2 em { font-style: italic; font-weight: inherit; }
 }
 </style><style id="mimi-ambient-motion">
 
-/* Keep the entrance animation with a finite duration instead of a persistent pause control. */
-.hero-stage .party-scene > *, .hero-stage .depth-object, .hero-stage .mimi-character,
-.hero-stage .mimi-character img, .gift-symbol {
+/* Keep the gradient still so the ornaments and preview can move without repainting it. */
+.hero-stage { animation: none; background-position: center; }
+.hero-stage[data-motion-idle] .party-scene > *,
+.hero-stage[data-motion-idle] .depth-object {
+  animation-play-state: paused;
+}
+.hero-stage .mimi-character, .hero-stage .mimi-character img, .gift-symbol {
   animation-duration: 4.7s;
   animation-iteration-count: 1;
 }
@@ -1098,7 +1102,7 @@ h1 em, h2 em { font-style: italic; font-weight: inherit; }
 @media (max-width: 700px) {
   .gallery-social { justify-content: flex-start; }
 }
-</style></head><body><header class="top"><a class="brand" href="#">La Mimi<span>LLC · PARTY SERVICES</span></a><nav><a href="#servicios">Servicios</a><a href="#trabajos">Nuestro trabajo</a><a href="#familia">Nosotros</a><a href="#sabores">Sabores</a><a href="#navidad">Navidad</a></nav><button id="premiumNav" class="premium-nav" type="button" aria-expanded="false" aria-label="Abrir menú"><span></span><span></span><span></span></button><div class="lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-label="English (United States)" aria-pressed="false">EN</button><button type="button" data-lang="es" aria-label="Español" aria-pressed="false">ES</button></div><a class="button small wa" href="https://wa.me/17863276367" rel="noopener noreferrer" target="_blank">WhatsApp ↗</a></header><main><div class="hero-stage"><div aria-hidden="true" class="party-scene"><i class="party-balloon mimi-photo scene-photo" data-photo="balloon-rose" style="--x:-3%;--y:7%;--s:145px;--r:-15deg;--o:.63;--d:8s;--delay:-2s"></i><i class="party-balloon mimi-photo scene-photo" data-photo="balloon-blue" style="--x:91%;--y:0%;--s:180px;--r:12deg;--o:.62;--d:9s;--delay:-4s"></i><i class="party-balloon mimi-photo scene-photo" data-photo="balloon-gold" style="--x:-4%;--y:69%;--s:158px;--r:13deg;--o:.56;--d:10s;--delay:-5s"></i><i class="party-balloon mimi-photo scene-photo" data-photo="balloon-gold" style="--x:78%;--y:81%;--s:116px;--r:17deg;--o:.44;--d:8s;--delay:-6s"></i><i class="party-balloon mimi-photo scene-photo" data-photo="balloon-rose" style="--x:86%;--y:45%;--s:142px;--r:-12deg;--o:.34;--d:11s;--delay:-3s"></i><i class="party-balloon mimi-photo scene-photo" data-photo="balloon-blue" style="--x:39%;--y:-8%;--s:130px;--r:-9deg;--o:.38;--d:10s;--delay:-8s"></i><i class="party-balloon mimi-photo scene-photo" data-photo="balloon-rose" style="--x:98%;--y:70%;--s:112px;--r:8deg;--o:.53;--d:9s;--delay:-1s"></i><i class="party-bubble mimi-photo scene-photo" data-photo="soap" style="--x:37%;--y:13%;--s:33px;--d:8s;--delay:-4s"></i><i class="party-bubble mimi-photo scene-photo" data-photo="soap" style="--x:43%;--y:33%;--s:51px;--d:9s;--delay:-2s"></i><i class="party-bubble mimi-photo scene-photo" data-photo="soap" style="--x:50%;--y:62%;--s:31px;--d:7s;--delay:-4s"></i><i class="party-bubble mimi-photo scene-photo" data-photo="soap" style="--x:86%;--y:12%;--s:42px;--d:10s;--delay:-6s"></i><i class="party-bubble mimi-photo scene-photo" data-photo="soap" style="--x:93%;--y:56%;--s:35px;--d:9s;--delay:-6s"></i><i class="party-bubble mimi-photo scene-photo" data-photo="soap" style="--x:16%;--y:88%;--s:31px;--d:8s;--delay:-3s"></i><i class="party-bubble mimi-photo scene-photo" data-photo="soap" style="--x:63%;--y:89%;--s:42px;--d:10s;--delay:-5s"></i></div><section class="hero shell"><div class="hero-copy"><span class="eyebrow"><i></i> SERVICIOS DE FIESTAS EN FLORIDA</span><h1>Algodón de azúcar <em>y palomitas.</em></h1><p>Somos un equipo familiar. También llevamos pintacaritas, inflables y fuente de chocolate a tus celebraciones.</p><div class="buttons"><a class="button" href="#reserva">Pide presupuesto por WhatsApp</a><a class="button outline" href="#servicios">Explora los servicios</a></div><p class="hero-coverage"><a href="#event-zip">Consulta la cobertura con el ZIP de tu evento.</a></p><div class="hero-note"><span class="heart-chip"><span class="mimi-photo" data-photo="heart" aria-hidden="true"></span></span> Un negocio familiar. Un recuerdo para siempre.</div><div class="hero-quick"><a href="#sabores"><span class="mimi-photo" data-photo="sweet" aria-hidden="true"></span><span>Sabores<br><b>para elegir</b></span></a><a href="#trabajos"><span class="mimi-photo" data-photo="paint" aria-hidden="true"></span><span>Momentos<br><b>reales</b></span></a><a href="#reserva"><span class="mimi-photo" data-photo="heart" aria-hidden="true"></span><span>Contacto<br><b>directo</b></span></a></div></div><div class="hero-picture cinema"><div class="cinema-window"><video aria-label="La Mimi preparando algodón azul en una fiesta real" data-preview-src="assets/mimi-0859438dd9e6b92acc43.mp4" muted="" playsinline="" poster="assets/mimi-618e7716a82507d14d9d.webp" preload="none"></video><span class="cinema-live">NUESTROS EVENTOS</span><a class="cinema-play" href="#video" aria-label="Ver el vídeo completo"><span>▶</span> Ver vídeo</a><div class="cinema-label"><b>La magia en acción</b>Vídeos de La Mimi · Florida</div></div><div aria-hidden="true" class="party-theatre"><div class="party-world"><div class="depth-object orb-one"><span class="mimi-photo scene-photo" data-photo="balloon-gold" aria-hidden="true"></span></div><div class="depth-object orb-two"><span class="mimi-photo scene-photo" data-photo="balloon-blue" aria-hidden="true"></span></div><div class="depth-object pop-object"><span class="mimi-photo scene-photo" data-photo="popcorn" aria-hidden="true"></span></div><div class="depth-object cotton-object"><span class="mimi-photo scene-photo" data-photo="cotton" aria-hidden="true"></span></div></div></div><div class="mimi-welcome"><button aria-controls="mimi-speech" aria-expanded="true" aria-label="Saludo de la mascota La Mimi" class="mimi-character" type="button"><img alt="Mascota del logotipo La Mimi con algodón de azúcar y palomitas" src="assets/mimi-787e6ad834b39609efbc.webp"/></button><div class="mimi-speech" id="mimi-speech"><b>¡Hola, soy Mimi!</b>¿Listos para celebrar?<a href="#reserva">Cuéntanos tu idea →</a></div></div></div></section></div><div class="ticker"><div class="ticker-track"><div class="ticker-group"><span>✧ Cumpleaños</span><span>✧ Eventos escolares</span><span>✧ Celebraciones familiares</span><span>✧ Fiestas especiales</span><span>✧ Somos un equipo en familia</span></div><div aria-hidden="true" class="ticker-group"><span>✧ Cumpleaños</span><span>✧ Eventos escolares</span><span>✧ Celebraciones familiares</span><span>✧ Fiestas especiales</span><span>✧ Somos un equipo en familia</span></div></div></div><section class="shell section" id="servicios"><div class="heading"><div><span class="eyebrow">01 / ELIGE LA DIVERSIÓN</span><h2>Una fiesta, <em>mil sonrisas.</em></h2></div><p class="section-intro" data-section="services"><strong class="intro-lead">Elige cómo quieres celebrar.</strong> <span class="intro-detail">Explora los servicios y consulta los precios orientativos en USD.</span></p></div><div class="services" id="catalog"></div>
+</style></head><body><header class="top"><a class="brand" href="#">La Mimi<span>LLC · PARTY SERVICES</span></a><nav><a href="#servicios">Servicios</a><a href="#trabajos">Nuestro trabajo</a><a href="#familia">Nosotros</a><a href="#sabores">Sabores</a><a href="#navidad">Navidad</a></nav><button id="premiumNav" class="premium-nav" type="button" aria-expanded="false" aria-label="Abrir menú"><span></span><span></span><span></span></button><div class="lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-label="English (United States)" aria-pressed="false">EN</button><button type="button" data-lang="es" aria-label="Español" aria-pressed="false">ES</button></div><a class="button small wa" href="https://wa.me/17863276367" rel="noopener noreferrer" target="_blank">WhatsApp ↗</a></header><main><div class="hero-stage"><div aria-hidden="true" class="party-scene"><i class="party-balloon mimi-photo scene-photo" data-photo="balloon-rose" style="--x:-3%;--y:7%;--s:145px;--r:-15deg;--o:.63;--d:8s;--delay:-2s"></i><i class="party-balloon mimi-photo scene-photo" data-photo="balloon-blue" style="--x:91%;--y:0%;--s:180px;--r:12deg;--o:.62;--d:9s;--delay:-4s"></i><i class="party-balloon mimi-photo scene-photo" data-photo="balloon-gold" style="--x:-4%;--y:69%;--s:158px;--r:13deg;--o:.56;--d:10s;--delay:-5s"></i><i class="party-balloon mimi-photo scene-photo" data-photo="balloon-gold" style="--x:78%;--y:81%;--s:116px;--r:17deg;--o:.44;--d:8s;--delay:-6s"></i><i class="party-balloon mimi-photo scene-photo" data-photo="balloon-rose" style="--x:86%;--y:45%;--s:142px;--r:-12deg;--o:.34;--d:11s;--delay:-3s"></i><i class="party-balloon mimi-photo scene-photo" data-photo="balloon-blue" style="--x:39%;--y:-8%;--s:130px;--r:-9deg;--o:.38;--d:10s;--delay:-8s"></i><i class="party-balloon mimi-photo scene-photo" data-photo="balloon-rose" style="--x:98%;--y:70%;--s:112px;--r:8deg;--o:.53;--d:9s;--delay:-1s"></i><i class="party-bubble mimi-photo scene-photo" data-photo="soap" style="--x:37%;--y:13%;--s:33px;--d:8s;--delay:-4s"></i><i class="party-bubble mimi-photo scene-photo" data-photo="soap" style="--x:43%;--y:33%;--s:51px;--d:9s;--delay:-2s"></i><i class="party-bubble mimi-photo scene-photo" data-photo="soap" style="--x:50%;--y:62%;--s:31px;--d:7s;--delay:-4s"></i><i class="party-bubble mimi-photo scene-photo" data-photo="soap" style="--x:86%;--y:12%;--s:42px;--d:10s;--delay:-6s"></i><i class="party-bubble mimi-photo scene-photo" data-photo="soap" style="--x:93%;--y:56%;--s:35px;--d:9s;--delay:-6s"></i><i class="party-bubble mimi-photo scene-photo" data-photo="soap" style="--x:16%;--y:88%;--s:31px;--d:8s;--delay:-3s"></i><i class="party-bubble mimi-photo scene-photo" data-photo="soap" style="--x:63%;--y:89%;--s:42px;--d:10s;--delay:-5s"></i></div><section class="hero shell"><div class="hero-copy"><span class="eyebrow"><i></i> SERVICIOS DE FIESTAS EN FLORIDA</span><h1>Algodón de azúcar <em>y palomitas.</em></h1><p>Somos un equipo familiar. También llevamos pintacaritas, inflables y fuente de chocolate a tus celebraciones.</p><div class="buttons"><a class="button" href="#reserva">Pide presupuesto por WhatsApp</a><a class="button outline" href="#servicios">Explora los servicios</a></div><p class="hero-coverage"><a href="#event-zip">Consulta la cobertura con el ZIP de tu evento.</a></p><div class="hero-note"><span class="heart-chip"><span class="mimi-photo" data-photo="heart" aria-hidden="true"></span></span> Un negocio familiar. Un recuerdo para siempre.</div><div class="hero-quick"><a href="#sabores"><span class="mimi-photo" data-photo="sweet" aria-hidden="true"></span><span>Sabores<br><b>para elegir</b></span></a><a href="#trabajos"><span class="mimi-photo" data-photo="paint" aria-hidden="true"></span><span>Momentos<br><b>reales</b></span></a><a href="#reserva"><span class="mimi-photo" data-photo="heart" aria-hidden="true"></span><span>Contacto<br><b>directo</b></span></a></div></div><div class="hero-picture cinema"><div class="cinema-window"><video aria-label="La Mimi preparando algodón azul en una fiesta real" loop="" data-preview-src="assets/mimi-0859438dd9e6b92acc43.mp4" muted="" playsinline="" poster="assets/mimi-618e7716a82507d14d9d.webp" preload="none"></video><span class="cinema-live">NUESTROS EVENTOS</span><a class="cinema-play" href="#video" aria-label="Ver el vídeo completo"><span>▶</span> Ver vídeo</a><div class="cinema-label"><b>La magia en acción</b>Vídeos de La Mimi · Florida</div></div><div aria-hidden="true" class="party-theatre"><div class="party-world"><div class="depth-object orb-one"><span class="mimi-photo scene-photo" data-photo="balloon-gold" aria-hidden="true"></span></div><div class="depth-object orb-two"><span class="mimi-photo scene-photo" data-photo="balloon-blue" aria-hidden="true"></span></div><div class="depth-object pop-object"><span class="mimi-photo scene-photo" data-photo="popcorn" aria-hidden="true"></span></div><div class="depth-object cotton-object"><span class="mimi-photo scene-photo" data-photo="cotton" aria-hidden="true"></span></div></div></div><div class="mimi-welcome"><button aria-controls="mimi-speech" aria-expanded="true" aria-label="Saludo de la mascota La Mimi" class="mimi-character" type="button"><img alt="Mascota del logotipo La Mimi con algodón de azúcar y palomitas" src="assets/mimi-787e6ad834b39609efbc.webp"/></button><div class="mimi-speech" id="mimi-speech"><b>¡Hola, soy Mimi!</b>¿Listos para celebrar?<a href="#reserva">Cuéntanos tu idea →</a></div></div></div></section></div><div class="ticker"><div class="ticker-track"><div class="ticker-group"><span>✧ Cumpleaños</span><span>✧ Eventos escolares</span><span>✧ Celebraciones familiares</span><span>✧ Fiestas especiales</span><span>✧ Somos un equipo en familia</span></div><div aria-hidden="true" class="ticker-group"><span>✧ Cumpleaños</span><span>✧ Eventos escolares</span><span>✧ Celebraciones familiares</span><span>✧ Fiestas especiales</span><span>✧ Somos un equipo en familia</span></div></div></div><section class="shell section" id="servicios"><div class="heading"><div><span class="eyebrow">01 / ELIGE LA DIVERSIÓN</span><h2>Una fiesta, <em>mil sonrisas.</em></h2></div><p class="section-intro" data-section="services"><strong class="intro-lead">Elige cómo quieres celebrar.</strong> <span class="intro-detail">Explora los servicios y consulta los precios orientativos en USD.</span></p></div><div class="services" id="catalog"></div>
 <div class="party-pairs" aria-labelledby="party-pairs-title">
   <h3 id="party-pairs-title">Dos ideas para combinar</h3>
   <div class="pair-grid">
@@ -1176,15 +1180,16 @@ h1 em, h2 em { font-style: italic; font-weight: inherit; }
 (() => {
   const clip = document.querySelector('.cinema-window video');
   const hero = document.querySelector('.hero-picture.cinema');
+  const stage = hero?.closest('.hero-stage');
   const theatre = document.querySelector('.party-world');
   const character = document.querySelector('.mimi-character');
   const speech = document.querySelector('.mimi-speech');
   const fullVideo = document.getElementById('eventVideo');
-  if (!clip || !hero) return;
+  if (!clip || !stage) return;
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let onscreen = false;
-  let done = false;
+  let stageVisible = false;
+  let clipVisible = false;
   clip.muted = true;
 
   function resetTilt() {
@@ -1193,43 +1198,51 @@ h1 em, h2 em { font-style: italic; font-weight: inherit; }
   }
 
   function sync() {
-    if (reduced.matches || document.hidden || !onscreen) {
-      clip.pause();
+    const showMotion = stageVisible && !document.hidden && !reduced.matches;
+    stage.toggleAttribute('data-motion-idle', !showMotion);
+    const fullVideoPlaying = fullVideo && !fullVideo.paused && !fullVideo.ended;
+    if (!showMotion || !clipVisible || fullVideoPlaying) {
+      if (!clip.paused) clip.pause();
       resetTilt();
       return;
     }
-    if (done || clip.ended) return;
     if (!clip.getAttribute('src')) clip.src = clip.dataset.previewSrc;
     if (clip.paused) clip.play().catch(() => {});
   }
 
-  function stopPreview() {
-    done = true;
-    clip.pause();
-  }
-  clip.addEventListener('ended', stopPreview);
-  clip.addEventListener('timeupdate', () => {
-    if (!done && clip.currentTime >= 4.65) stopPreview();
-  });
-  document.querySelector('.cinema-play')?.addEventListener('click', stopPreview);
-  fullVideo?.addEventListener('play', stopPreview);
-
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      onscreen = entry.isIntersecting;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.target === clip) {
+          clipVisible = entry.isIntersecting;
+        } else {
+          stageVisible = entry.isIntersecting;
+        }
+      }
       sync();
-    }, { threshold: .12 }).observe(clip);
+    });
+    observer.observe(stage);
+    observer.observe(clip);
   } else {
+    const inViewport = element => {
+      const bounds = element.getBoundingClientRect();
+      return bounds.top < innerHeight && bounds.bottom > 0;
+    };
     const detect = () => {
-      const bounds = clip.getBoundingClientRect();
-      onscreen = bounds.top < innerHeight && bounds.bottom > 0;
+      stageVisible = inViewport(stage);
+      clipVisible = inViewport(clip);
       sync();
     };
     addEventListener('scroll', detect, { passive: true });
+    addEventListener('resize', detect);
     detect();
   }
   document.addEventListener('visibilitychange', sync);
+  addEventListener('pageshow', sync);
   reduced.addEventListener('change', sync);
+  fullVideo?.addEventListener('play', sync);
+  fullVideo?.addEventListener('pause', sync);
+  fullVideo?.addEventListener('ended', sync);
 
   hero.addEventListener('pointermove', event => {
     if (reduced.matches || event.pointerType === 'touch' || !theatre) return;
