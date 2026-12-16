@@ -429,6 +429,7 @@ body {
   padding: clamp(18px, 3vw, 32px);
 }
 .review-external { max-width: 700px; }
+.review-layout:not([hidden]) + .review-external { max-width: none; margin-top: clamp(16px, 3vw, 32px); }
 .review-external h3, .review-feed h3, .review-form h3 { margin: 0 0 .45em; font: 500 clamp(1.55rem, 2.8vw, 2.1rem)/1.2 Georgia, serif; }
 .review-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .review-feed-state, .review-rules { margin-bottom: 16px; }
@@ -454,8 +455,8 @@ body {
 .review-feedback { min-height: 1.4em; margin: 11px 0 0; font-weight: 650; color: #3b6546; }
 .review-feedback[data-error] { color: #92254c; }
 .review-form [aria-invalid="true"] { border-color: #a42d53 !important; }
-.review-entry { padding-block: 15px; border-top: 1px solid #efdee4; }
-.review-entry:last-child { padding-bottom: 0; }
+#review-items { display: grid; gap: 12px; }
+.review-entry { padding: clamp(14px, 2vw, 20px); border: 1px solid #efdee4; border-radius: 17px; background: #fff7f5; }
 .review-entry header { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 12px; }
 .review-entry header strong { overflow-wrap: anywhere; min-width: 0; }
 .review-entry time { color: #695364; font-size: .86rem; }
@@ -465,7 +466,7 @@ body {
 @media (max-width: 740px) { .review-layout { grid-template-columns: 1fr; } }
 </style>
 <!-- /mimi:review-styles -->
-<meta name="mimi-reviews-api" content="">
+<meta name="mimi-reviews-api" content="https://la-mimi-resenas.alexblaclyou29.workers.dev">
 <style id="mimi-photo-decor">
 :root {
   --mimi-party-photos: url("assets/mimi-87c282450804e040d293.webp");
@@ -909,21 +910,14 @@ h1 em, h2 em { font-style: italic; font-weight: inherit; }
       <h2 id="mimi-reviews-title" data-review-text="title">Reseñas de <em>La Mimi</em></h2>
       <p data-review-text="intro">¿Cómo fue tu experiencia? Tu opinión ayuda a otras familias a decidir.</p>
     </header>
-    <div class="review-external" aria-labelledby="review-platform-title">
-      <h3 id="review-platform-title">Trustpilot</h3>
-      <div class="review-actions">
-        <a class="button outline" href="https://www.trustpilot.com/review/lamimievents.com" target="_blank" rel="noopener noreferrer" data-review-text="readReviews">Leer reseñas</a>
-        <a class="button" href="https://www.trustpilot.com/evaluate/lamimievents.com" target="_blank" rel="noopener noreferrer" data-review-text="leaveReview">Dejar una reseña</a>
-      </div>
-    </div>
     <div class="review-layout" hidden>
       <div class="review-feed" aria-labelledby="review-feed-title">
-        <h3 id="review-feed-title" data-review-text="feed">Opiniones de clientes</h3>
+        <h3 id="review-feed-title" data-review-text="feed">Opiniones en La Mimi</h3>
         <p id="review-feed-status" class="review-feed-state" role="status" data-review-text="loading">Cargando reseñas…</p>
         <div id="review-items"></div>
       </div>
       <form class="review-form" id="mimi-review-form" aria-labelledby="review-form-title" novalidate>
-        <h3 id="review-form-title" data-review-text="form">Deja tu reseña</h3>
+        <h3 id="review-form-title" data-review-text="form">Opina aquí mismo</h3>
         <p data-review-text="rules" class="review-rules">Cuéntanos qué te gustó o qué podemos mejorar. Revisamos cada reseña antes de mostrarla.</p>
         <fieldset>
           <legend data-review-text="recommend">¿Recomendarías La Mimi?</legend>
@@ -941,6 +935,13 @@ h1 em, h2 em { font-style: italic; font-weight: inherit; }
         <button class="button" type="submit" data-review-text="submit" disabled>Enviar para revisión</button>
         <p id="review-feedback" class="review-feedback" role="status" aria-live="polite"></p>
       </form>
+    </div>
+    <div class="review-external" aria-labelledby="review-platform-title">
+      <h3 id="review-platform-title">Trustpilot</h3>
+      <div class="review-actions">
+        <a class="button outline" href="https://www.trustpilot.com/review/lamimievents.com" target="_blank" rel="noopener noreferrer" data-review-text="readReviews">Leer reseñas</a>
+        <a class="button" href="https://www.trustpilot.com/evaluate/lamimievents.com" target="_blank" rel="noopener noreferrer" data-review-text="leaveReview">Dejar una reseña</a>
+      </div>
     </div>
   </div>
 </section>
@@ -1337,7 +1338,6 @@ function validateReview(input) {
 }
 
 const reviewsSection = document.getElementById('resenas');
-const externalReviews = reviewsSection.querySelector('.review-external');
 const reviewLayout = reviewsSection.querySelector('.review-layout');
 const reviewForm = document.getElementById('mimi-review-form');
 const feedStatus = document.getElementById('review-feed-status');
@@ -1349,7 +1349,7 @@ const reviewCopy = {
   es: {
     title: 'Reseñas de ', intro: '¿Cómo fue tu experiencia? Tu opinión ayuda a otras familias a decidir.',
     readReviews: 'Leer reseñas', leaveReview: 'Dejar una reseña',
-    feed: 'Opiniones de clientes', form: 'Deja tu reseña', rules: 'Cuéntanos qué te gustó o qué podemos mejorar. Revisamos cada reseña antes de mostrarla.',
+    feed: 'Opiniones en La Mimi', form: 'Opina aquí mismo', rules: 'Cuéntanos qué te gustó o qué podemos mejorar. Revisamos cada reseña antes de mostrarla.',
     recommend: '¿Recomendarías La Mimi?', yes: 'Sí', no: 'No', name: 'Nombre o apodo (opcional)', comment: 'Tu comentario',
     privacy: 'Escribe con respeto y evita publicar teléfonos, correos o direcciones personales.',
     submit: 'Enviar para revisión', sending: 'Enviando…', loading: 'Cargando reseñas…', empty: 'Aún no hay reseñas aprobadas. ¿Quieres compartir tu experiencia?',
@@ -1366,7 +1366,7 @@ const reviewCopy = {
   en: {
     title: 'Reviews for ', intro: 'How was your experience? Your feedback helps other families decide.',
     readReviews: 'Read reviews', leaveReview: 'Leave a review',
-    feed: 'Customer reviews', form: 'Leave a review', rules: 'Tell us what you liked or what we could do better. We review every comment before it appears.',
+    feed: 'Reviews on La Mimi', form: 'Leave a review here', rules: 'Tell us what you liked or what we could do better. We review every comment before it appears.',
     recommend: 'Would you recommend La Mimi?', yes: 'Yes', no: 'No', name: 'Name or nickname (optional)', comment: 'Your comment',
     privacy: 'Keep it respectful and leave out phone numbers, emails, and personal addresses.',
     submit: 'Submit for review', sending: 'Submitting…', loading: 'Loading reviews…', empty: 'There are no approved reviews yet. Would you like to share your experience?',
@@ -1528,10 +1528,18 @@ reviewForm.addEventListener('submit', async event => {
 
 document.addEventListener('mimi-language', translateReviews);
 if (reviewsApi) {
-  externalReviews.hidden = true;
   reviewLayout.hidden = false;
   reviewSubmit.disabled = false;
-  loadReviews();
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      loadReviews();
+    }, { rootMargin: '250px' });
+    observer.observe(reviewsSection);
+  } else {
+    loadReviews();
+  }
 }
 translateReviews();
 
