@@ -420,14 +420,17 @@ body {
 .review-heading h2 em { color: #912654; }
 .review-heading p { max-width: 54ch; margin: 0; font-size: 1.05rem; }
 .review-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 32px); align-items: start; }
-.review-feed, .review-form {
+.review-layout[hidden] { display: none; }
+.review-external, .review-feed, .review-form {
   background: #fffdf9;
   border: 1px solid #efdbe0;
   border-radius: 25px;
   box-shadow: 0 14px 35px #692f4910;
   padding: clamp(18px, 3vw, 32px);
 }
-.review-feed h3, .review-form h3 { margin: 0 0 .45em; font: 500 clamp(1.55rem, 2.8vw, 2.1rem)/1.2 Georgia, serif; }
+.review-external { max-width: 700px; }
+.review-external h3, .review-feed h3, .review-form h3 { margin: 0 0 .45em; font: 500 clamp(1.55rem, 2.8vw, 2.1rem)/1.2 Georgia, serif; }
+.review-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .review-feed-state, .review-rules { margin-bottom: 16px; }
 .review-feed-state:empty { display: none; }
 .review-form fieldset { margin: 0 0 17px; padding: 0; border: 0; }
@@ -906,7 +909,14 @@ h1 em, h2 em { font-style: italic; font-weight: inherit; }
       <h2 id="mimi-reviews-title" data-review-text="title">Reseñas de <em>La Mimi</em></h2>
       <p data-review-text="intro">¿Cómo fue tu experiencia? Tu opinión ayuda a otras familias a decidir.</p>
     </header>
-    <div class="review-layout">
+    <div class="review-external" aria-labelledby="review-platform-title">
+      <h3 id="review-platform-title">Trustpilot</h3>
+      <div class="review-actions">
+        <a class="button outline" href="https://www.trustpilot.com/review/lamimievents.com" target="_blank" rel="noopener noreferrer" data-review-text="readReviews">Leer reseñas</a>
+        <a class="button" href="https://www.trustpilot.com/evaluate/lamimievents.com" target="_blank" rel="noopener noreferrer" data-review-text="leaveReview">Dejar una reseña</a>
+      </div>
+    </div>
+    <div class="review-layout" hidden>
       <div class="review-feed" aria-labelledby="review-feed-title">
         <h3 id="review-feed-title" data-review-text="feed">Opiniones de clientes</h3>
         <p id="review-feed-status" class="review-feed-state" role="status" data-review-text="loading">Cargando reseñas…</p>
@@ -1327,6 +1337,8 @@ function validateReview(input) {
 }
 
 const reviewsSection = document.getElementById('resenas');
+const externalReviews = reviewsSection.querySelector('.review-external');
+const reviewLayout = reviewsSection.querySelector('.review-layout');
 const reviewForm = document.getElementById('mimi-review-form');
 const feedStatus = document.getElementById('review-feed-status');
 const feedItems = document.getElementById('review-items');
@@ -1336,11 +1348,12 @@ const reviewSubmit = reviewForm.querySelector('button[type="submit"]');
 const reviewCopy = {
   es: {
     title: 'Reseñas de ', intro: '¿Cómo fue tu experiencia? Tu opinión ayuda a otras familias a decidir.',
+    readReviews: 'Leer reseñas', leaveReview: 'Dejar una reseña',
     feed: 'Opiniones de clientes', form: 'Deja tu reseña', rules: 'Cuéntanos qué te gustó o qué podemos mejorar. Revisamos cada reseña antes de mostrarla.',
     recommend: '¿Recomendarías La Mimi?', yes: 'Sí', no: 'No', name: 'Nombre o apodo (opcional)', comment: 'Tu comentario',
     privacy: 'Escribe con respeto y evita publicar teléfonos, correos o direcciones personales.',
     submit: 'Enviar para revisión', sending: 'Enviando…', loading: 'Cargando reseñas…', empty: 'Aún no hay reseñas aprobadas. ¿Quieres compartir tu experiencia?',
-    offline: 'Esta copia local aún no está conectada a las reseñas compartidas.', comingSoon: 'Las reseñas estarán disponibles cuando activemos esta sección.', loadingError: 'No pudimos cargar las reseñas. Inténtalo más tarde.',
+    offline: 'Esta copia local aún no está conectada a las reseñas compartidas.', loadingError: 'No pudimos cargar las reseñas. Inténtalo más tarde.',
     anonymous: 'Cliente de La Mimi', recommends: 'Recomienda La Mimi', notRecommends: 'No recomienda La Mimi',
     details: 'Quita los enlaces, el formato HTML y los datos de contacto antes de enviar.',
     respect: 'Reformula el texto sin insultos. Puedes contar lo que no te gustó con tus propias palabras.',
@@ -1352,11 +1365,12 @@ const reviewCopy = {
   },
   en: {
     title: 'Reviews for ', intro: 'How was your experience? Your feedback helps other families decide.',
+    readReviews: 'Read reviews', leaveReview: 'Leave a review',
     feed: 'Customer reviews', form: 'Leave a review', rules: 'Tell us what you liked or what we could do better. We review every comment before it appears.',
     recommend: 'Would you recommend La Mimi?', yes: 'Yes', no: 'No', name: 'Name or nickname (optional)', comment: 'Your comment',
     privacy: 'Keep it respectful and leave out phone numbers, emails, and personal addresses.',
     submit: 'Submit for review', sending: 'Submitting…', loading: 'Loading reviews…', empty: 'There are no approved reviews yet. Would you like to share your experience?',
-    offline: 'This local copy is not connected to shared reviews yet.', comingSoon: 'Reviews will be available when we turn on this section.', loadingError: 'We couldn’t load the reviews. Try again later.',
+    offline: 'This local copy is not connected to shared reviews yet.', loadingError: 'We couldn’t load the reviews. Try again later.',
     anonymous: 'La Mimi customer', recommends: 'Recommends La Mimi', notRecommends: 'Does not recommend La Mimi',
     details: 'Remove links, HTML formatting, and contact details before submitting.',
     respect: 'Please reword your comment without insults. It’s okay to tell us what you didn’t like.',
@@ -1381,8 +1395,7 @@ function findReviewEndpoint() {
 }
 
 const reviewsApi = findReviewEndpoint();
-const disconnectedPublicSite = !reviewsApi && location.protocol === 'https:';
-let feedState = reviewsApi ? 'loading' : (disconnectedPublicSite ? 'comingSoon' : 'offline');
+let feedState = 'loading';
 let reviewMessage = '';
 let reviewError = false;
 let sending = false;
@@ -1438,8 +1451,10 @@ function translateReviews() {
       target.replaceChildren(t.title, brand);
     } else if (target !== feedStatus) target.textContent = t[key];
   }
-  paintFeedback();
-  paintFeed();
+  if (reviewsApi) {
+    paintFeedback();
+    paintFeed();
+  }
 }
 
 function sayReview(key, error = false) {
@@ -1512,10 +1527,13 @@ reviewForm.addEventListener('submit', async event => {
 });
 
 document.addEventListener('mimi-language', translateReviews);
-if (disconnectedPublicSite) reviewForm.hidden = true;
-reviewSubmit.disabled = false;
+if (reviewsApi) {
+  externalReviews.hidden = true;
+  reviewLayout.hidden = false;
+  reviewSubmit.disabled = false;
+  loadReviews();
+}
 translateReviews();
-loadReviews();
 
 })();
 </script>
