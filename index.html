@@ -436,13 +436,29 @@ body {
 .review-feed-state:empty { display: none; }
 .review-form fieldset { margin: 0 0 17px; padding: 0; border: 0; }
 .review-form legend, .review-form > label { font-weight: 720; margin-bottom: 6px; display: block; }
+.review-rating-options { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; max-width: 22rem; }
+.review-rating-options label {
+  display: grid; place-items: center; position: relative; min-height: 44px; cursor: pointer;
+  border: 1px solid #dbc1cb; border-radius: 12px; background: #fff; color: #74566a;
+}
+.review-rating-options input, .review-sr-only {
+  position: absolute; width: 1px; height: 1px; margin: 0; clip-path: inset(50%); overflow: hidden;
+}
+.review-rating-options .review-star { font-size: clamp(1.05rem, 3vw, 1.5rem); }
+.review-rating-options .review-zero { font-weight: 700; }
+.review-rating-options label:has(input:checked) { border-color: #9c3564; background: #f9e6ef; color: #75264e; }
+.review-rating-options .review-star:has(~ .review-star > input:checked) { color: #a16219; background: #fff2d6; }
+.review-rating-options label:has(input:focus-visible) { outline: 2px solid #702552; outline-offset: 2px; }
+.review-rating-options:has(input[aria-invalid="true"]) label { border-color: #a42d53; }
+.review-aspects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: 8px; }
+.review-aspects label { display: grid; grid-template-rows: 1fr auto; gap: 3px; font-size: .92rem; color: #48223c; }
 .review-choices { display: flex; flex-wrap: wrap; gap: 8px; }
 .review-choices label {
   display: inline-flex; gap: 8px; align-items: center; padding: 8px 14px;
   color: #48223c; border: 1px solid #dbc1cb; border-radius: 12px; min-height: 44px; cursor: pointer;
 }
 .review-choices label:has(input:checked) { background: #f9e6ef; border-color: #9c3564; }
-.review-form input[type="text"], .review-form textarea {
+.review-form input[type="text"], .review-form textarea, .review-aspects select {
   width: 100%; padding: 10px 12px; min-height: 44px; background: white; color: #361c32;
   border-radius: 12px; border: 1px solid #bca3b1; font: inherit;
 }
@@ -461,6 +477,10 @@ body {
 .review-entry header strong { overflow-wrap: anywhere; min-width: 0; }
 .review-entry time { color: #695364; font-size: .86rem; }
 .review-entry p { margin: 8px 0 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.review-score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; margin-top: 5px; color: #6d481e; font-size: .9rem; font-weight: 700; }
+.review-score span:first-child { font-size: 1.13rem; letter-spacing: .06em; }
+.review-score-details { display: flex; flex-wrap: wrap; gap: 5px 8px; margin: 9px 0; padding: 0; list-style: none; }
+.review-score-details li { background: #f7e8ee; border-radius: 8px; padding: 2px 8px; color: #523147; font-size: .82rem; }
 .review-entry .review-recommendation { display: block; color: #654357; font-size: .9rem; font-weight: 650; }
 .review-entry .review-recommendation[data-yes] { color: #30604a; }
 @media (max-width: 740px) { .review-layout { grid-template-columns: 1fr; } }
@@ -920,6 +940,25 @@ h1 em, h2 em { font-style: italic; font-weight: inherit; }
         <h3 id="review-form-title" data-review-text="form">Opina aquí mismo</h3>
         <p data-review-text="rules" class="review-rules">Cuéntanos qué te gustó o qué podemos mejorar. Revisamos cada reseña antes de mostrarla.</p>
         <fieldset>
+          <legend data-review-text="overallRating">Calificación general (0 a 5)</legend>
+          <div class="review-rating-options">
+            <label class="review-zero"><input name="rating" type="radio" value="0" required><span aria-hidden="true">0</span><span class="review-sr-only" data-rating-label="0">0 de 5 estrellas</span></label>
+            <label class="review-star"><input name="rating" type="radio" value="1"><span aria-hidden="true">★</span><span class="review-sr-only" data-rating-label="1">1 de 5 estrellas</span></label>
+            <label class="review-star"><input name="rating" type="radio" value="2"><span aria-hidden="true">★</span><span class="review-sr-only" data-rating-label="2">2 de 5 estrellas</span></label>
+            <label class="review-star"><input name="rating" type="radio" value="3"><span aria-hidden="true">★</span><span class="review-sr-only" data-rating-label="3">3 de 5 estrellas</span></label>
+            <label class="review-star"><input name="rating" type="radio" value="4"><span aria-hidden="true">★</span><span class="review-sr-only" data-rating-label="4">4 de 5 estrellas</span></label>
+            <label class="review-star"><input name="rating" type="radio" value="5"><span aria-hidden="true">★</span><span class="review-sr-only" data-rating-label="5">5 de 5 estrellas</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend data-review-text="ratingDetails">Califica por aspecto (opcional)</legend>
+          <div class="review-aspects">
+            <label><span data-review-text="service">Atención</span><select name="service"><option value="" data-review-text="notRated">Sin calificar</option></select></label>
+            <label><span data-review-text="punctuality">Puntualidad</span><select name="punctuality"><option value="" data-review-text="notRated">Sin calificar</option></select></label>
+            <label><span data-review-text="quality">Calidad del servicio</span><select name="quality"><option value="" data-review-text="notRated">Sin calificar</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset>
           <legend data-review-text="recommend">¿Recomendarías La Mimi?</legend>
           <div class="review-choices">
             <label><input name="recommend" type="radio" value="yes" required><span data-review-text="yes">Sí</span></label>
@@ -1319,9 +1358,30 @@ function containsProhibitedWords(value) {
   return false;
 }
 
-function validateReview(input) {
+const ratingAspects = ['service', 'punctuality', 'quality'];
+
+function isReviewRating(value) {
+  return Number.isInteger(value) && value >= 0 && value <= 5;
+}
+
+function validateReview(input, { requireRating = false } = {}) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return { error: 'invalid' };
   if (input.company || typeof input.name !== 'string' || typeof input.comment !== 'string') return { error: 'invalid' };
+  const fields = ['rating', ...ratingAspects];
+  const ratings = {};
+  const hasRatings = requireRating || fields.some(field => Object.hasOwn(input, field));
+  if (hasRatings) {
+    for (const field of fields) {
+      const raw = input[field];
+      if (field !== 'rating' && (raw === undefined || raw === '')) {
+        ratings[field] = null;
+        continue;
+      }
+      const value = typeof raw === 'string' && /^[0-5]$/.test(raw) ? Number(raw) : raw;
+      if (!isReviewRating(value)) return { error: 'rating', field };
+      ratings[field] = value;
+    }
+  }
   if (input.recommend !== 'yes' && input.recommend !== 'no') return { error: 'recommend' };
 
   const clean = value => value.normalize('NFC').replace(/\p{Cf}/gu, '').trim();
@@ -1334,7 +1394,9 @@ function validateReview(input) {
   if (name.length > 40 || (name && !/^[\p{L}\p{M}][\p{L}\p{M} '’.-]*$/u.test(name))) return { error: 'name', field: 'name' };
   if (comment.length < 8 || comment.length > 600 || !/\p{L}/u.test(comment)) return { error: 'comment', field: 'comment' };
 
-  return { review: { name, comment, recommend: input.recommend === 'yes' ? 1 : 0 } };
+  const review = { name, comment, recommend: input.recommend === 'yes' ? 1 : 0 };
+  if (hasRatings) review.ratings = ratings;
+  return { review };
 }
 
 const reviewsSection = document.getElementById('resenas');
@@ -1350,6 +1412,8 @@ const reviewCopy = {
     title: 'Reseñas de ', intro: '¿Cómo fue tu experiencia? Tu opinión ayuda a otras familias a decidir.',
     readReviews: 'Leer reseñas', leaveReview: 'Dejar una reseña',
     feed: 'Opiniones en La Mimi', form: 'Opina aquí mismo', rules: 'Cuéntanos qué te gustó o qué podemos mejorar. Revisamos cada reseña antes de mostrarla.',
+    overallRating: 'Calificación general (0 a 5)', ratingDetails: 'Califica por aspecto (opcional)', notRated: 'Sin calificar',
+    service: 'Atención', punctuality: 'Puntualidad', quality: 'Calidad del servicio', starsOf: 'de 5 estrellas',
     recommend: '¿Recomendarías La Mimi?', yes: 'Sí', no: 'No', name: 'Nombre o apodo (opcional)', comment: 'Tu comentario',
     privacy: 'Escribe con respeto y evita publicar teléfonos, correos o direcciones personales.',
     submit: 'Enviar para revisión', sending: 'Enviando…', loading: 'Cargando reseñas…', empty: 'Aún no hay reseñas aprobadas. ¿Quieres compartir tu experiencia?',
@@ -1359,6 +1423,7 @@ const reviewCopy = {
     respect: 'Reformula el texto sin insultos. Puedes contar lo que no te gustó con tus propias palabras.',
     nameError: 'Usa un nombre o apodo de hasta 40 caracteres, o deja el campo en blanco.',
     recommendError: 'Indica si recomendarías La Mimi.', commentError: 'Escribe un comentario de entre 8 y 600 caracteres.',
+    rating: 'Elige una calificación de 0 a 5 estrellas.',
     invalid: 'Revisa los datos de tu reseña.', unavailable: 'No se pudo enviar. Conservamos tu texto para que puedas volver a intentarlo.',
     rate: 'Has hecho varios intentos. Espera un rato antes de probar de nuevo.',
     pending: 'Gracias. Tu reseña está pendiente de aprobación.'
@@ -1367,6 +1432,8 @@ const reviewCopy = {
     title: 'Reviews for ', intro: 'How was your experience? Your feedback helps other families decide.',
     readReviews: 'Read reviews', leaveReview: 'Leave a review',
     feed: 'Reviews on La Mimi', form: 'Leave a review here', rules: 'Tell us what you liked or what we could do better. We review every comment before it appears.',
+    overallRating: 'Overall rating (0 to 5)', ratingDetails: 'Rate specific aspects (optional)', notRated: 'Not rated',
+    service: 'Customer service', punctuality: 'Punctuality', quality: 'Quality of service', starsOf: 'out of 5 stars',
     recommend: 'Would you recommend La Mimi?', yes: 'Yes', no: 'No', name: 'Name or nickname (optional)', comment: 'Your comment',
     privacy: 'Keep it respectful and leave out phone numbers, emails, and personal addresses.',
     submit: 'Submit for review', sending: 'Submitting…', loading: 'Loading reviews…', empty: 'There are no approved reviews yet. Would you like to share your experience?',
@@ -1376,6 +1443,7 @@ const reviewCopy = {
     respect: 'Please reword your comment without insults. It’s okay to tell us what you didn’t like.',
     nameError: 'Use a name or nickname of up to 40 characters, or leave this blank.',
     recommendError: 'Choose whether you would recommend La Mimi.', commentError: 'Write a comment between 8 and 600 characters.',
+    rating: 'Choose a rating from 0 to 5 stars.',
     invalid: 'Check the information in your review.', unavailable: 'We couldn’t submit your review. Your text is here so you can try again.',
     rate: 'You’ve made several attempts. Wait a while before trying again.',
     pending: 'Thank you. Your review is waiting for approval.'
@@ -1436,7 +1504,31 @@ function paintFeed() {
     recommendation.className = 'review-recommendation';
     recommendation.toggleAttribute('data-yes', item.recommend === 1);
     recommendation.textContent = t[item.recommend === 1 ? 'recommends' : 'notRecommends'];
-    article.append(header, text, recommendation);
+    article.append(header);
+    if (isReviewRating(item.rating)) {
+      const score = document.createElement('div');
+      score.className = 'review-score';
+      const stars = document.createElement('span');
+      stars.setAttribute('aria-hidden', 'true');
+      stars.textContent = '★'.repeat(item.rating) + '☆'.repeat(5 - item.rating);
+      const scoreText = document.createElement('span');
+      scoreText.textContent = item.rating + ' ' + t.starsOf;
+      score.append(stars, scoreText);
+      article.append(score);
+    }
+    article.append(text);
+    const aspects = ratingAspects.filter(aspect => isReviewRating(item[aspect]));
+    if (aspects.length) {
+      const details = document.createElement('ul');
+      details.className = 'review-score-details';
+      for (const aspect of aspects) {
+        const detail = document.createElement('li');
+        detail.textContent = t[aspect] + ' · ' + item[aspect] + '/5';
+        details.append(detail);
+      }
+      article.append(details);
+    }
+    article.append(recommendation);
     return article;
   }));
 }
@@ -1451,6 +1543,9 @@ function translateReviews() {
       target.replaceChildren(t.title, brand);
     } else if (target !== feedStatus) target.textContent = t[key];
   }
+  for (const label of reviewForm.querySelectorAll('[data-rating-label]')) {
+    label.textContent = label.dataset.ratingLabel + ' ' + t.starsOf;
+  }
   if (reviewsApi) {
     paintFeedback();
     paintFeed();
@@ -1464,12 +1559,12 @@ function sayReview(key, error = false) {
 }
 
 function invalidReview(result) {
-  const known = ['details', 'respect', 'name', 'recommend', 'comment', 'invalid', 'unavailable', 'rate'];
+  const known = ['details', 'respect', 'name', 'recommend', 'comment', 'rating', 'invalid', 'unavailable', 'rate'];
   const error = known.includes(result.error) ? result.error : 'unavailable';
   const field = result.field || (['name', 'comment', 'recommend'].includes(error) ? error : '');
-  const fieldElement = field === 'recommend'
-    ? reviewForm.querySelector('[name="recommend"]')
-    : ['name', 'comment'].includes(field) && reviewForm.elements.namedItem(field);
+  const fieldElement = ['recommend', 'rating'].includes(field)
+    ? reviewForm.querySelector('input[name="' + field + '"]')
+    : ['name', 'comment', ...ratingAspects].includes(field) && reviewForm.elements.namedItem(field);
   if (fieldElement) {
     fieldElement.setAttribute('aria-invalid', 'true');
     fieldElement.focus();
@@ -1498,7 +1593,7 @@ reviewForm.addEventListener('submit', async event => {
   if (sending) return;
   reviewForm.querySelectorAll('[aria-invalid]').forEach(element => element.removeAttribute('aria-invalid'));
   const payload = Object.fromEntries(new FormData(reviewForm));
-  const result = validateReview(payload);
+  const result = validateReview(payload, { requireRating: true });
   if (result.error) { invalidReview(result); return; }
   if (!reviewsApi) { sayReview('offline', true); return; }
 
@@ -1528,6 +1623,10 @@ reviewForm.addEventListener('submit', async event => {
 
 document.addEventListener('mimi-language', translateReviews);
 if (reviewsApi) {
+  for (const aspect of ratingAspects) {
+    const choice = reviewForm.elements.namedItem(aspect);
+    for (let score = 0; score <= 5; score++) choice.add(new Option(String(score), String(score)));
+  }
   reviewLayout.hidden = false;
   reviewSubmit.disabled = false;
   if ('IntersectionObserver' in window) {
